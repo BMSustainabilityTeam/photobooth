@@ -7,14 +7,12 @@ canvas{max-width:100%;max-height:65vh;border-radius:8px;background:#ddd;touch-ac
 .b{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:8px 0;border:0;border-radius:24px;background:#f4ecdc;color:#7d1f2b;font:600 17px Kanit;line-height:48px;cursor:pointer}.g{background:#d9ac56;color:#231f20}
 #slots button{min-height:44px;margin:0 4px;padding:0 16px;border-radius:22px;border:2px solid #f4ecdc;background:none;color:inherit;font:15px Kanit}#slots button[aria-pressed=true]{background:#f4ecdc;color:#7d1f2b}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label.b:focus-within{outline:3px solid #fff}#out img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box}html,body{overflow-x:hidden}main{width:100%;max-width:440px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}h1{font-size:clamp(20px,6vw,28px);margin:2px 0}main>div{font-size:13px}
-#list{gap:6px;padding:4px 0}#list button{font-size:11px}#list img{height:56px}canvas{display:block;margin:6px auto;max-width:100%;max-height:46vh;max-height:max(200px,calc(100svh - 410px))}
-.b{min-height:44px;line-height:44px;margin:6px 0;font-size:16px}label{font-size:14px}#slots button{min-height:36px}#slots:not(:empty)~canvas{max-height:max(200px,calc(100svh - 455px))}#out img{max-height:70vh}</style></head>
+#list{gap:6px;padding:4px 0}#list button{font-size:11px}#list img{height:56px}canvas{display:block;margin:6px auto;max-width:100%;max-height:46vh;max-height:max(200px,calc(100svh - 400px))}
+.b{min-height:44px;line-height:44px;margin:6px 0;font-size:16px}label{font-size:14px}#slots button{min-height:36px}#out img{max-height:70vh}.row{display:flex;gap:8px;align-items:center}.row .b{flex:1;margin:6px 0}.row.z{margin:2px 0}.row.z label{flex:1;display:flex;align-items:center;gap:6px;font-size:14px}.row.z input{flex:1;width:100%;min-width:0}.s{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:2px solid #f4ecdc;background:none;color:inherit;font:600 13px Kanit;cursor:pointer}.lnk{display:block;margin:2px auto 0;background:none;border:0;color:#f4ecdc;opacity:.85;font:14px Kanit;text-decoration:underline;min-height:40px;cursor:pointer}</style></head>
 <body><main><h1>ตู้ถ่ายรูปปีใหม่ 2027</h1><div>เลือกกรอบ ใส่รูป ลากจัดตำแหน่ง แล้วบันทึก</div>
-<div id="warn" hidden style="background:#fff3c4;color:#5a3d00;padding:8px 10px;border-radius:10px;font-size:14px;margin:6px 0">⚠️ ถ้ากล้องหรือการบันทึกไม่ทำงาน ให้กดเมนู ⋮ หรือ ⋯ แล้วเลือก <b>เปิดในเบราว์เซอร์</b> (Safari / Chrome)</div><div id="list"></div><div id="slots"></div><canvas id="c" aria-label="ตัวอย่างรูปในกรอบ"></canvas>
-<label class="b">🖼️ เลือกรูปจากเครื่อง<input id="file" type="file" accept="image/*" multiple></label>
-<label class="b">📷 ถ่ายด้วยกล้อง<input id="cam" type="file" accept="image/*" capture="user"></label>
-<label>ซูม <input id="zoom" type="range" min="1" max="6" step="0.01" value="1" style="width:70%;vertical-align:middle"></label>
-<button class="b" id="fill" type="button">สลับ: เห็นทั้งรูป / เต็มช่อง</button><button class="b g" id="save">บันทึก / แชร์รูป</button><div id="msg" role="status"></div><div id="out" hidden><p>ถ้ารูปยังไม่ถูกบันทึก ให้กดค้างที่รูปนี้แล้วเลือกบันทึก</p><img id="res" alt="รูปที่ตกแต่งแล้ว"></div>
+<div id="warn" hidden style="background:#fff3c4;color:#5a3d00;padding:8px 10px;border-radius:10px;font-size:14px;margin:6px 0">⚠️ ถ้ากล้องหรือการบันทึกไม่ทำงาน ให้กดเมนู ⋮ หรือ ⋯ แล้วเลือก <b>เปิดในเบราว์เซอร์</b> (Safari / Chrome)</div><div id="list"></div><div id="slots"></div><div id="hint" hidden style="font-size:14px;margin:4px 0;color:#ffd400">👆 แตะช่องในกรอบเพื่อเลือกช่อง (กรอบเหลือง = ช่องที่เลือกอยู่) · เลือกหลายรูปพร้อมกันได้</div><canvas id="c" aria-label="ตัวอย่างรูปในกรอบ"></canvas>
+<div class="row"><label class="b">🖼️ เลือกรูป<input id="file" type="file" accept="image/*" multiple></label><label class="b">📷 ถ่ายรูป<input id="cam" type="file" accept="image/*" capture="user"></label></div>
+<div class="row z"><label>ซูม <input id="zoom" type="range" min="1" max="6" step="0.01" value="1"></label><button class="s" id="fill" type="button">เต็มช่อง ⇄ เห็นทั้งรูป</button></div><button class="b g" id="save">บันทึก / แชร์รูป</button><button class="lnk" id="reset" type="button">🔄 เริ่มใหม่ ล้างรูปทั้งหมด</button><div id="msg" role="status"></div><div id="out" hidden><p>ถ้ารูปยังไม่ถูกบันทึก ให้กดค้างที่รูปนี้แล้วเลือกบันทึก</p><img id="res" alt="รูปที่ตกแต่งแล้ว"></div>
 <p style="font-size:13px">รูปของคุณประมวลผลในเครื่องนี้ ไม่ถูกอัปโหลดเก็บไว้<br>กล้องไม่เปิด? ถ่ายด้วยแอปกล้องของเครื่อง แล้วกด "เลือกรูปจากเครื่อง"<br><span style="opacity:.6">v8-12-2026</span></p></main>
 <script>
 if(/ Line\//.test(navigator.userAgent)&&!/openExternalBrowser/.test(location.search))location.replace(location.pathname+'?openExternalBrowser=1');
@@ -23,10 +21,11 @@ let k=0,sl=0,P=[null,null,null],dl=null;
 if(window.claude)claude.use('downloads').then(d=>dl=d).catch(()=>{});
 F.forEach((f,i)=>{f.img=new Image();f.img.onload=()=>{if(i==k)draw()};f.img.src=f.u;const b=document.createElement('button');b.innerHTML='<img alt="">';b.firstChild.src=f.u;b.append(f.n);b.onclick=()=>pick(i);$('list').append(b)});
 function pick(i){k=i;sl=0;P.forEach(p=>{if(p){p.z=1;p.x=p.y=0}});[...$('list').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));ui();draw()}
-function ui(){const s=$('slots');s.innerHTML='';if(F[k].s.length>1)F[k].s.forEach((_,i)=>{const b=document.createElement('button');b.textContent='ช่อง '+(i+1);b.setAttribute('aria-pressed',i==sl);b.onclick=()=>{sl=i;ui()};s.append(b)});$('zoom').value=P[sl]?P[sl].z:1;$('out').hidden=true}
+function ui(){$('hint').hidden=F[k].s.length<2;$('zoom').value=P[sl]?P[sl].z:1;$('out').hidden=true}
+let noHL=false;
 function draw(){const f=F[k];if(!f.img.naturalWidth)return;c.width=f.img.naturalWidth;c.height=f.img.naturalHeight;
 f.s.forEach((s,i)=>{const[X,Y,W,H,a,cx,cy]=s;x.save();if(a){x.translate(cx,cy);x.rotate(a*Math.PI/180);x.translate(-cx,-cy)}x.beginPath();x.rect(X-4,Y-4,W+8,H+8);x.clip();x.fillStyle='#cfc8bd';x.fillRect(X-4,Y-4,W+8,H+8);const p=P[i];
-if(p){const fit=Math.min(W/p.im.width,H/p.im.height),cov=Math.max(W/p.im.width,H/p.im.height),r=fit*p.z,w=p.im.width*r,h=p.im.height*r,mx=(w-W)/2,my=(h-H)/2,ax=Math.abs(mx),ay=Math.abs(my);p.x=Math.max(-ax,Math.min(ax,p.x));p.y=Math.max(-ay,Math.min(ay,p.y));if(!p.bg){p.bg=document.createElement('canvas');p.bg.width=24;p.bg.height=Math.max(1,Math.round(24*p.im.height/p.im.width));p.bg.getContext('2d').drawImage(p.im,0,0,p.bg.width,p.bg.height)}const bw=p.im.width*cov,bh=p.im.height*cov;x.imageSmoothingQuality='high';x.drawImage(p.bg,X-(bw-W)/2,Y-(bh-H)/2,bw,bh);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X,Y,W,H);x.drawImage(p.im,X-mx+p.x,Y-my+p.y,w,h)}else{x.fillStyle='#555';x.font='40px Kanit';x.textAlign='center';x.fillText('ใส่รูปของคุณ',X+W/2,Y+H/2)}x.restore()});x.drawImage(f.img,0,0)}
+if(p){const fit=Math.min(W/p.im.width,H/p.im.height),cov=Math.max(W/p.im.width,H/p.im.height),r=fit*p.z,w=p.im.width*r,h=p.im.height*r,mx=(w-W)/2,my=(h-H)/2,ax=Math.abs(mx),ay=Math.abs(my);p.x=Math.max(-ax,Math.min(ax,p.x));p.y=Math.max(-ay,Math.min(ay,p.y));if(!p.bg){p.bg=document.createElement('canvas');p.bg.width=24;p.bg.height=Math.max(1,Math.round(24*p.im.height/p.im.width));p.bg.getContext('2d').drawImage(p.im,0,0,p.bg.width,p.bg.height)}const bw=p.im.width*cov,bh=p.im.height*cov;x.imageSmoothingQuality='high';x.drawImage(p.bg,X-(bw-W)/2,Y-(bh-H)/2,bw,bh);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X,Y,W,H);x.drawImage(p.im,X-mx+p.x,Y-my+p.y,w,h)}else{x.fillStyle='#555';x.textAlign='center';const m=F[k].s.length>1;x.font='bold '+(m?80:44)+'px sans-serif';x.fillText(m?'รูปที่ '+(i+1):'แตะเพื่อใส่รูป',X+W/2,Y+H/2+(m?0:14));if(m){x.font='bold 40px sans-serif';x.fillText('แตะเพื่อใส่รูป',X+W/2,Y+H/2+60)}}x.restore()});x.drawImage(f.img,0,0);if(!noHL&&f.s.length>1){const[X,Y,W,H]=f.s[sl];x.save();x.setLineDash([22,14]);x.lineWidth=9;x.strokeStyle='#ffd400';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.strokeRect(X+2,Y+2,W-4,H-4);x.restore()}}
 const MAXS=2000,HEICURL='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
 const imgEl=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
 const scr=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
@@ -37,23 +36,25 @@ const w=s.width,hh=s.height,r=Math.min(1,MAXS/Math.max(w,hh)),m=document.createE
 let busy=false;
 async function add(files){const L=[...files].slice(0,F[k].s.length);if(!L.length)return;$('msg').textContent='กำลังเปิดรูป...';let fail=0;
 for(let n=0;n<L.length;n++){const i=(sl+n)%F[k].s.length;try{P[i]=await toPhoto(L[n])}catch(e){fail++}ui();draw()}
+const n=F[k].s.length,e=P.slice(0,n).findIndex(p=>!p);if(e>=0)sl=e;ui();draw();
 $('msg').textContent=fail?'เปิดรูปบางรูปไม่ได้ ลองรูป JPG/PNG หรือให้ iPhone ตั้งกล้องเป็น "เข้ากันได้สูงสุด"':''}
 $('file').onchange=e=>{const f=e.target.files;add(f);e.target.value=''};
 $('cam').onchange=e=>{const f=e.target.files;add(f);e.target.value=''};
 $('fill').onclick=()=>{const p=P[sl];if(!p)return;const s=F[k].s[sl],c1=Math.max(s[2]/p.im.width,s[3]/p.im.height)/Math.min(s[2]/p.im.width,s[3]/p.im.height);p.z=p.z>1.001?1:c1;p.x=p.y=0;$('zoom').value=p.z;draw()};
 $('zoom').oninput=e=>{if(P[sl]){P[sl].z=+e.target.value;draw()}};
-let last=null;c.onpointerdown=e=>{const r=c.getBoundingClientRect(),py=(e.clientY-r.top)*c.height/r.height,px=(e.clientX-r.left)*c.width/r.width;if(F[k].s.length>1){const i=F[k].s.findIndex(s=>px>=s[0]&&px<=s[0]+s[2]&&py>=s[1]&&py<=s[1]+s[3]);if(i>=0){sl=i;ui()}}last=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(last&&P[sl]){const q=c.width/c.getBoundingClientRect().width;P[sl].x+=(e.clientX-last[0])*q;P[sl].y+=(e.clientY-last[1])*q;last=[e.clientX,e.clientY];draw()}};c.onpointerup=c.onpointercancel=()=>last=null;
+let last=null,moved=false,sx=0,sy=0;c.onpointerdown=e=>{const r=c.getBoundingClientRect(),py=(e.clientY-r.top)*c.height/r.height,px=(e.clientX-r.left)*c.width/r.width;if(F[k].s.length>1){const i=F[k].s.findIndex(s=>px>=s[0]&&px<=s[0]+s[2]&&py>=s[1]&&py<=s[1]+s[3]);if(i>=0&&i!=sl){sl=i;ui();draw()}}last=[e.clientX,e.clientY];sx=e.clientX;sy=e.clientY;moved=false;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(last&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)moved=true;if(last&&P[sl]){const q=c.width/c.getBoundingClientRect().width;P[sl].x+=(e.clientX-last[0])*q;P[sl].y+=(e.clientY-last[1])*q;last=[e.clientX,e.clientY];draw()}};c.onpointercancel=()=>last=null;c.onpointerup=()=>{if(last&&!moved&&!P[sl])$('file').click();last=null};
 $('save').onclick=async()=>{if(busy)return;if(F[k].s.some((_,i)=>!P[i])){$('msg').textContent='ใส่รูปให้ครบทุกช่องก่อนนะ';return}busy=true;$('save').disabled=true;
 const hint='ถ้ายังไม่ได้รูป ให้กดค้างที่รูปด้านล่างแล้วเลือกบันทึก',show=t=>{$('msg').textContent=t;$('out').scrollIntoView({behavior:'smooth'})};
-try{draw();const name=F[k].f+'.jpg',b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!b)throw 0;
+try{noHL=true;draw();noHL=false;const name=F[k].f+'.jpg',b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!b)throw 0;
 if(window.__u)URL.revokeObjectURL(window.__u);window.__u=URL.createObjectURL(b);$('res').src=window.__u;$('out').hidden=false;
 if(dl){try{await dl.save({filename:name,data:b});show('บันทึกแล้ว')}catch(e){show(hint)}return}
 const file=new File([b],name,{type:'image/jpeg'});
 if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});show('เรียบร้อย '+hint)}catch(e){show(hint)}return}
 const a=document.createElement('a');a.href=window.__u;a.download=name;document.body.append(a);a.click();a.remove();show(hint)}
-catch(e){$('msg').textContent='บันทึกไม่สำเร็จ ลองกดอีกครั้ง หรือรีเฟรชหน้าแล้วใส่รูปใหม่'}
-finally{busy=false;$('save').disabled=false}};
+catch(e){noHL=false;$('msg').textContent='บันทึกไม่สำเร็จ ลองกดอีกครั้ง หรือรีเฟรชหน้าแล้วใส่รูปใหม่'}
+finally{busy=false;$('save').disabled=false;draw()}};
+$('reset').onclick=()=>{P=[null,null,null];sl=0;if(window.__u){URL.revokeObjectURL(window.__u);window.__u=null}$('res').removeAttribute('src');$('msg').textContent='ล้างรูปแล้ว เริ่มใหม่ได้เลย';ui();draw();window.scrollTo({top:0,behavior:'smooth'})};
 if(/Line\/|FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent)){const w=$('warn');w.hidden=false}
 pick(0);
 </script></body></html>
